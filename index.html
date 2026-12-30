@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOWROV — Ten Plates. Bold Flavors. | Fresh Pasta House</title>
+  <meta name="description" content="SOWROV Pasta House — fresh dough mixed every sunrise. Spin ten signature pasta plates across bold Italian flavors and reserve your shared board." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%23FFFFFF'/%3E%3Ccircle cx='24' cy='24' r='18' fill='none' stroke='%230C38B2' stroke-width='2' stroke-dasharray='2 3'/%3E%3Ctext x='24' y='31' text-anchor='middle' fill='%230C38B2' font-family='Georgia,serif' font-weight='700' font-style='italic' font-size='22'%3ES%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Condensed Display (Anton + Barlow Condensed), Editorial Serif (Fraunces), Mono (JetBrains Mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@600;700;800;900&family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ======================= STICKY HEADER ======================= -->
+  <header class="site-header" id="siteHeader">
+    <a href="#hero" class="brand" aria-label="SOWROV Pasta House Home">
+      <span class="brand-seal" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="40" height="40">
+          <circle cx="24" cy="24" r="22" fill="#FFFFFF" />
+          <circle cx="24" cy="24" r="18.2" fill="none" stroke="#0C38B2" stroke-width="1.3" stroke-dasharray="1.8 2.8" />
+          <text x="24" y="30.5" text-anchor="middle" fill="#0C38B2" font-family="Fraunces, Georgia, serif" font-weight="800" font-style="italic" font-size="21">S</text>
+        </svg>
+      </span>
+      <span class="brand-word">SOWROV</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary Navigation">
+      <a href="#menu">MENU</a>
+      <a href="#sala">THE ROOM</a>
+      <a href="#tavola">THE TABLE</a>
+      <a href="#visit">BOOK</a>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="pill-btn pill-ghost board-open-btn" id="openBoardBtn" aria-label="Open my table board">
+        <span>BOARD</span>
+        <span class="board-count" id="boardCount">0</span>
+      </button>
+      <a href="#visit" class="pill-btn pill-outline nav-reserve">RESERVE</a>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Nav Drawer -->
+  <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+    <a href="#menu">MENU</a>
+    <a href="#sala">THE ROOM</a>
+    <a href="#tavola">THE TABLE</a>
+    <a href="#visit">BOOK</a>
+    <button type="button" class="pill-btn pill-solid board-open-btn" id="openBoardBtnMobile">MY BOARD (<span id="boardCountMobile">0</span>)</button>
+  </div>
+
+  <!-- ======================= HERO: TURNING BOARD ======================= -->
+  <section class="hero" id="hero" aria-label="Signature Pasta Showcase">
+    <!-- Olive-oil drip transition canvas behind medallion & board -->
+    <canvas id="oilPour" aria-hidden="true"></canvas>
+
+    <!-- Giant Display Dish Word (auto-fitted, letter-by-letter vertical roll) -->
+    <div class="hero-word-wrap" aria-hidden="true">
+      <h2 class="hero-word" id="heroWord"></h2>
+    </div>
+
+    <!-- Rotating Ceramic Majolica Medallion -->
+    <div class="medallion-wrap" aria-hidden="true">
+      <div class="medallion" id="medallion"></div>
+    </div>
+
+    <!-- Vintage Silver Fork (swings out/in on switch) -->
+    <div class="hero-fork-wrap" aria-hidden="true">
+      <img src="assets/img/silver-fork.png" alt="" class="hero-fork" id="heroFork" draggable="false" />
+    </div>
+
+    <!-- 3D-Tilted Olive-Wood Board + Projected Plate Ring -->
+    <div class="board-stage" id="boardStage" role="region" aria-roledescription="carousel" aria-label="Interactive pasta turntable">
+      <div class="board-rim" aria-hidden="true"></div>
+      <div class="board-surface" id="boardSurface" aria-hidden="true">
+        <img src="assets/img/olive-board.png" alt="" draggable="false" />
+      </div>
+
+      <!-- 3 ambient dipping/spice bowls tucked on the back rim -->
+      <div class="rim-bowls" aria-hidden="true">
+        <div class="dip-bowl dip-bowl-1" title="Cold-pressed olive oil">
+          <div class="dip-fill dip-oil"></div>
+        </div>
+        <div class="dip-bowl dip-bowl-2" title="Chilli oil">
+          <div class="dip-fill dip-chilli"></div>
+        </div>
+        <div class="dip-bowl dip-bowl-3" title="Grated Parmigiano">
+          <div class="dip-fill dip-cheese"></div>
+        </div>
+      </div>
+
+      <!-- Plates rendered mathematically in 2D-projected elliptical orbit -->
+      <div class="plate-ring" id="plateRing"></div>
+    </div>
+
+    <!-- 7 Depth-Layered Floating Cut-out Ingredients -->
+    <div class="float-layer" id="floatLayer" aria-hidden="true"></div>
+
+    <!-- Left Info Stack -->
+    <div class="hero-left">
+      <div class="eyebrow hero-eyebrow" id="heroEyebrow">
+        <span class="eyebrow-num">01</span>
+        <span class="eyebrow-dash"></span>
+        <span class="eyebrow-label">SOWROV CLASSIC · HOUSE FAVORITE</span>
+      </div>
+      <div class="hero-headline-mask">
+        <h1 class="hero-headline" id="heroHeadline">Slow tomato warmth,<br>all week long.</h1>
+      </div>
+      <p class="hero-desc" id="heroDesc"></p>
+
+      <div class="hero-ctas">
+        <a href="#visit" class="pill-btn pill-primary" id="heroBookBtn">BOOK A TABLE</a>
+        <button type="button" class="pill-btn pill-outline" id="heroSeeBtn">SEE THE PLATE</button>
+        <button type="button" class="pill-btn pill-soft" id="heroAddBtn">+ ADD TO BOARD</button>
+      </div>
+
+      <div class="hero-tags" id="heroTags"></div>
+    </div>
+
+    <!-- Right Info Stack -->
+    <aside class="hero-right" aria-label="Dish price and key ingredients">
+      <div class="hero-price-wrap">
+        <div class="hero-price" id="heroPrice"><sup>€</sup><span>16</span></div>
+        <span class="hero-new-badge" id="heroNewBadge" hidden>NEW</span>
+      </div>
+
+      <div class="ingredient-panel">
+        <div class="vertical-tag" id="heroVerticalTag">pomodoro · san marzano</div>
+        <div class="ingredient-col">
+          <div class="ingredient-head">INGREDIENTI</div>
+          <ul class="ingredient-list" id="heroIngredients"></ul>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Bottom Controls Bar -->
+    <div class="hero-controls">
+      <div class="drag-hint">
+        <span class="drag-icon" aria-hidden="true"><span></span></span>
+        <span>DRAG TO TURN THE BOARD</span>
+      </div>
+
+      <div class="dish-tabs" id="dishTabs" role="tablist" aria-label="Select a pasta world"></div>
+
+      <div class="arrow-controls">
+        <button type="button" class="circle-btn circle-outline" id="prevDishBtn" aria-label="Previous dish">←</button>
+        <button type="button" class="circle-btn circle-solid" id="nextDishBtn" aria-label="Next dish">→</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= MENU INTRO BAND ======================= -->
+  <section class="menu-intro" id="menu">
+    <div class="menu-intro-inner">
+      <div class="menu-intro-left">
+        <div class="eyebrow cream-eyebrow">
+          <span class="eyebrow-dash"></span>
+          <span>SOWROV KITCHEN · FULL MENU</span>
+        </div>
+        <h2 class="intro-title">
+          <span class="extrude-cobalt">TEN PLATES.</span>
+          <span class="extrude-cream">BOLD FLAVORS.</span>
+        </h2>
+      </div>
+
+      <div class="menu-intro-right">
+        <p class="intro-copy">
+          Fresh dough hits the wooden table at sunrise. Spin the board above or scroll straight through the menu — six timeless Italian bowls paired with four bold recipes dreamed up in our own kitchen.
+        </p>
+
+        <div class="collection-bar">
+          <div class="filter-pills" role="group" aria-label="Filter menu plates">
+            <button type="button" class="filter-pill is-active" data-filter="all">ALL 10</button>
+            <button type="button" class="filter-pill" data-filter="classic">CLASSICS · 6</button>
+            <button type="button" class="filter-pill" data-filter="new">NEW · 4</button>
+            <button type="button" class="filter-pill" data-filter="veg">VEGETARIAN</button>
+          </div>
+          <button type="button" class="text-link-btn" id="buildBoardBtn">BUILD A TABLE BOARD →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Compact visual index strip so guests can spot & jump directly to any of the 10 plates -->
+    <div class="plate-index" id="plateIndex" aria-label="Quick jump to pasta plates"></div>
+  </section>
+
+  <!-- ======================= 10 STACKING MENU PANELS ======================= -->
+  <main class="panels-stack" id="panelsStack" aria-label="Full Pasta Menu Panels"></main>
+
+  <!-- ======================= LA SALA: DINING ROOM ======================= -->
+  <section class="sala" id="sala">
+    <div class="sala-bg" aria-hidden="true">
+      <img src="assets/img/dining-room.png" alt="" />
+      <div class="sala-vignette"></div>
+    </div>
+
+    <div class="sala-content">
+      <div class="eyebrow light-eyebrow">
+        <span class="eyebrow-dash"></span>
+        <span>OUR KITCHEN · DINING HALL</span>
+      </div>
+
+      <h2 class="sala-headline" id="salaHeadline">
+        <span class="sala-line-cond" data-words="LOUD TABLES.">LOUD TABLES.</span>
+        <span class="sala-line-serif" data-words="Warm bowls">Warm bowls</span>
+      </h2>
+
+      <p class="sala-copy">
+        Gather close along our timber table while steam rises straight from the open stove. Every bowl leaves the pan hot and hits your table in seconds.
+      </p>
+    </div>
+
+    <!-- Horizontal Kitchen Pass Ribbon -->
+    <div class="pass-belt-wrap" aria-label="Live pasta plates moving across the kitchen pass">
+      <div class="pass-meta">
+        <span>HOT PASS</span>
+        <span>STRAIGHT FROM THE PAN</span>
+      </div>
+      <div class="pass-track-outer">
+        <div class="pass-ribbon" aria-hidden="true"></div>
+        <div class="pass-track" id="passTrack"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= LA TAVOLA: ORBITING TABLE ======================= -->
+  <section class="tavola" id="tavola">
+    <div class="tavola-sunburst" aria-hidden="true"></div>
+    <div class="tavola-watermark" aria-hidden="true">SOWROV</div>
+
+    <div class="tavola-inner">
+      <div class="tavola-left">
+        <div class="eyebrow light-eyebrow">
+          <span class="eyebrow-dash"></span>
+          <span>SOWROV SHARING · FAMILY STYLE</span>
+        </div>
+        <h2 class="tavola-title">
+          <span class="tavola-line-cond">SHARE THE<br>WHOLE BOARD.</span>
+          <span class="tavola-line-serif">Pass it round.</span>
+        </h2>
+        <p class="tavola-copy">
+          Pick four house drops, six classics, or spin all ten together in the middle of the table until every ceramic rim is wiped clean.
+        </p>
+        <div class="tavola-actions">
+          <button type="button" class="pill-btn pill-primary board-preset-btn" data-preset="new4">TRY 4 NEW CREATIONS</button>
+          <button type="button" class="pill-btn pill-outline board-preset-btn" data-preset="classics6">CLASSIC 6 BOARD</button>
+        </div>
+      </div>
+
+      <div class="tavola-center" aria-hidden="true">
+        <div class="orbit-table">
+          <img src="assets/img/olive-board.png" alt="" class="orbit-table-wood" />
+          <div class="orbit-plates" id="orbitPlates"></div>
+        </div>
+      </div>
+
+      <div class="tavola-stats" id="tavolaStats" aria-label="House statistics"></div>
+    </div>
+  </section>
+
+  <!-- ======================= VISIT & RESERVATION ======================= -->
+  <section class="visit" id="visit">
+    <div class="visit-inner">
+      <div class="reserve-card">
+        <div class="reserve-card-motif" aria-hidden="true"></div>
+
+        <div class="eyebrow cream-eyebrow">
+          <span class="eyebrow-dash"></span>
+          <span>BOOKING · TABLES</span>
+        </div>
+        <h2 class="reserve-title">SAVE YOUR SEAT.</h2>
+
+        <form id="reserveForm" class="reserve-form" novalidate>
+          <label class="field">
+            <span>NAME</span>
+            <input type="text" name="name" id="resName" placeholder="Your name" autocomplete="name" required />
+          </label>
+
+          <div class="field-row">
+            <label class="field">
+              <span>DATE</span>
+              <input type="date" name="date" id="resDate" required />
+            </label>
+            <label class="field">
+              <span>GUESTS</span>
+              <select name="guests" id="resGuests">
+                <option value="1">1</option>
+                <option value="2" selected>2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="8">8</option>
+                <option value="10">10 (Long Table)</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="field">
+            <span>TIME</span>
+            <select name="time" id="resTime">
+              <option value="12:30">12:30</option>
+              <option value="13:30">13:30</option>
+              <option value="18:30">18:30</option>
+              <option value="19:15">19:15</option>
+              <option value="20:00" selected>20:00</option>
+              <option value="20:45">20:45</option>
+              <option value="21:30">21:30</option>
+            </select>
+          </label>
+
+          <div class="reserve-board-note" id="reserveBoardNote" hidden>
+            <div class="reserve-board-head">
+              <span class="reserve-board-title">TABLE BOARD ATTACHED</span>
+              <button type="button" class="mini-link board-open-btn">EDIT</button>
+            </div>
+            <p class="reserve-board-items" id="reserveBoardSummary"></p>
+          </div>
+
+          <button type="submit" class="pill-btn pill-espresso reserve-submit">BOOK MY TABLE</button>
+          <p class="reserve-status" id="reserveStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <aside class="visit-info">
+        <div class="info-block">
+          <span class="info-label">FIND US</span>
+          <p class="info-value">14 Via del Forno<br>Your City, 00100</p>
+        </div>
+
+        <div class="info-block">
+          <span class="info-label">HOURS</span>
+          <ul class="hours-list" id="hoursList"></ul>
+        </div>
+
+        <div class="info-block">
+          <span class="info-label">REACH US</span>
+          <p class="info-value">
+            <a href="tel:+000000000000">+00 000 000 0000</a><br>
+            <a href="mailto:tavola@sowrov.example">tavola@sowrov.example</a>
+          </p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ======================= COBALT FOOTER ======================= -->
+  <footer class="site-footer">
+    <div class="footer-top">
+      <p class="footer-tagline">
+        <span class="footer-good">Fresh pasta,</span>
+        <span class="footer-long">shared loud.</span>
+      </p>
+    </div>
+
+    <div class="footer-wordmark-stage" aria-hidden="true">
+      <img src="assets/img/ing-tomato-vine.png" alt="" class="footer-float ff-tomato" />
+      <img src="assets/img/ing-chilli.png" alt="" class="footer-float ff-chilli" />
+      <img src="assets/img/ing-basil.png" alt="" class="footer-float ff-basil" />
+      <img src="assets/img/ing-parmigiano.png" alt="" class="footer-float ff-parm" />
+      <img src="assets/img/ing-lemon-slice.png" alt="" class="footer-float ff-lemon" />
+      <div class="footer-word">SOWROV</div>
+    </div>
+
+    <div class="footer-meta">
+      <span>© 2026 SOWROV PASTA HOUSE · ALL RIGHTS RESERVED</span>
+      <span>FRESH DOUGH · SERVED HOT</span>
+      <a href="#hero" id="backToTop">BACK TO TOP ↑</a>
+    </div>
+  </footer>
+
+  <!-- ======================= MY TABLE BOARD DRAWER ======================= -->
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+  <aside class="board-drawer" id="boardDrawer" aria-label="Your olive-wood table board" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <div class="eyebrow cream-eyebrow">
+          <span class="eyebrow-dash"></span>
+          <span>SOWROV · YOUR BOARD</span>
+        </div>
+        <h3 class="drawer-title">BUILD YOUR TABLE BOARD</h3>
+      </div>
+      <button type="button" class="circle-btn circle-outline dark-circle" id="closeBoardBtn" aria-label="Close board drawer">×</button>
+    </div>
+
+    <div class="drawer-presets">
+      <button type="button" class="preset-chip" data-preset="new4">+ 4 NEW CREATIONS</button>
+      <button type="button" class="preset-chip" data-preset="classics6">+ CLASSIC 6</button>
+      <button type="button" class="preset-chip" data-preset="all10">ALL 10 WORLDS</button>
+    </div>
+
+    <div class="drawer-body" id="drawerBody"></div>
+
+    <div class="drawer-foot">
+      <div class="drawer-total-row">
+        <span>ESTIMATED BOARD TOTAL</span>
+        <strong id="drawerTotal">€0</strong>
+      </div>
+      <p class="drawer-note">Attach your chosen plates to your table reservation. Cooked fresh when you sit down.</p>
+      <div class="drawer-foot-actions">
+        <button type="button" class="pill-btn pill-espresso drawer-attach-btn" id="attachBoardBtn">HOLD WITH MY TABLE →</button>
+        <button type="button" class="mini-link" id="clearBoardBtn">Clear board</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0" />
+  <title>SOWROV Pasta House — Brag Launch Video</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@600;700;800;900&family=Fraunces:ital,opsz,wght@0,9..144,500..900;1,9..144,400..800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #FCFBE9;
+      --cream-soft: #F9F4E8;
+      --cobalt: #0C38B2;
+      --cobalt-deep: #072270;
+      --terracotta: #B84422;
+      --espresso: #1A140E;
+      --espresso-deep: #0C0704;
+      --gold: #F5C97B;
+      --font-display: 'Anton', 'Barlow Condensed', Impact, sans-serif;
+      --font-cond: 'Barlow Condensed', 'Anton', sans-serif;
+      --font-serif: 'Fraunces', Georgia, serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #B83412;
+      font-family: var(--font-serif);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #stage {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #B83412;
+    }
+
+    .scene {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      display: none;
+    }
+
+    .scene.is-active {
+      display: block;
+    }
+
+    /* ---------------- SHARED BRAND HEADER OVERLAY ---------------- */
+    .v-brand {
+      position: absolute;
+      top: 42px;
+      left: 64px;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .v-brand-word {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 800;
+      font-size: 30px;
+      letter-spacing: 0.06em;
+    }
+    .v-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .v-dash {
+      width: 34px;
+      height: 2px;
+      background: currentColor;
+      opacity: 0.7;
+    }
+
+    /* ---------------- SCENE 1 & 2: TURNING BOARD WORLDS ---------------- */
+    #scene-hero {
+      background: #B83412;
+      color: #F9F4E8;
+    }
+    .hero-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 72% 58% at 50% 44%, rgba(255,255,255,0.10) 0%, transparent 62%),
+                  linear-gradient(180deg, rgba(0,0,0,0.14) 0%, transparent 25%, rgba(0,0,0,0.22) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+    #oilWipeCanvas {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      z-index: 30;
+      pointer-events: none;
+    }
+    .h-word-wrap {
+      position: absolute;
+      top: 96px;
+      left: 0;
+      right: 0;
+      z-index: 4;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .h-word {
+      display: flex;
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      line-height: 0.86;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      text-shadow: 0 22px 48px rgba(0,0,0,0.22);
+    }
+    .h-slot {
+      display: inline-block;
+      overflow: hidden;
+      padding: 0 0.01em 0.08em;
+    }
+    .h-char {
+      display: inline-block;
+      will-change: transform, opacity;
+    }
+
+    .h-medallion {
+      position: absolute;
+      left: 50%;
+      top: 560px;
+      width: 490px;
+      height: 490px;
+      border-radius: 50%;
+      background: #FAF6EC;
+      box-shadow: 0 32px 84px rgba(0,0,0,0.32);
+      transform: translate(-50%, -44%);
+      z-index: 5;
+      overflow: hidden;
+    }
+    .h-medallion svg { width: 100%; height: 100%; display: block; }
+
+    .h-fork {
+      position: absolute;
+      left: 50%;
+      top: 210px;
+      width: 210px;
+      transform: translateX(250px) rotate(18deg);
+      z-index: 6;
+      filter: drop-shadow(-10px 22px 26px rgba(0,0,0,0.38));
+    }
+
+    .h-board-stage {
+      position: absolute;
+      left: 50%;
+      bottom: 132px;
+      width: 920px;
+      height: 360px;
+      transform: translateX(-50%);
+      z-index: 8;
+    }
+    .h-board-rim {
+      position: absolute;
+      left: 50%;
+      top: 58%;
+      width: 94%;
+      height: 78%;
+      transform: translate(-50%, -44%);
+      border-radius: 50%;
+      background: linear-gradient(180deg, #3A1A06 0%, #1F0B02 80%);
+      box-shadow: 0 42px 86px rgba(0,0,0,0.58);
+    }
+    .h-board-disc {
+      position: absolute;
+      left: 50%;
+      top: 53%;
+      width: 94%;
+      height: 78%;
+      transform: translate(-50%, -48%);
+      border-radius: 50%;
+      overflow: hidden;
+      background: #6A340C;
+      box-shadow: inset 0 2px 18px rgba(255,224,175,0.28), inset 0 -22px 44px rgba(28,10,2,0.55);
+    }
+    .h-board-disc img {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 112%;
+      height: auto;
+      aspect-ratio: 1;
+      max-width: none;
+      object-fit: cover;
+      transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    .h-dip {
+      position: absolute;
+      width: 78px;
+      height: 46px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at 38% 35%, #F6EFE2, #C5B7A4);
+      border: 3px solid #1C44B0;
+      padding: 5px;
+      box-shadow: 0 10px 22px rgba(0,0,0,0.44);
+      z-index: 9;
+    }
+    .h-dip span { display: block; width: 100%; height: 100%; border-radius: 50%; }
+    .h-dip-1 { left: 32%; top: -4%; }
+    .h-dip-1 span { background: radial-gradient(circle at 35% 30%, #E7D249, #9B800D); }
+    .h-dip-2 { left: 50%; top: -11%; transform: translateX(-50%); }
+    .h-dip-2 span { background: radial-gradient(circle at 35% 30%, #DB381A, #7B1103); }
+    .h-dip-3 { right: 32%; top: -4%; }
+    .h-dip-3 span { background: radial-gradient(circle at 40% 35%, #FFFDF5, #D9CEB2); }
+
+    .h-plate {
+      position: absolute;
+      left: 50%;
+      top: 56%;
+      width: 390px;
+      height: 390px;
+      transform-origin: center;
+      filter: drop-shadow(0 30px 40px rgba(0,0,0,0.48));
+      z-index: 12;
+    }
+    .h-plate img { width: 100%; height: 100%; object-fit: contain; }
+
+    .h-float {
+      position: absolute;
+      z-index: 14;
+      pointer-events: none;
+      filter: drop-shadow(0 22px 30px rgba(0,0,0,0.32));
+    }
+    .h-float img { width: 100%; height: 100%; object-fit: contain; }
+
+    .h-left {
+      position: absolute;
+      left: 68px;
+      bottom: 138px;
+      width: 490px;
+      z-index: 20;
+    }
+    .h-left .v-eyebrow {
+      font-size: 13.5px;
+      white-space: nowrap;
+    }
+    .h-headline {
+      margin-top: 16px;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 58px;
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+    }
+    .h-subname {
+      margin-top: 14px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 27px;
+      opacity: 0.9;
+    }
+    .h-tags {
+      margin-top: 20px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      opacity: 0.82;
+    }
+
+    .h-right {
+      position: absolute;
+      right: 68px;
+      bottom: 148px;
+      text-align: right;
+      z-index: 20;
+    }
+    .h-price {
+      font-family: var(--font-display);
+      font-size: 112px;
+      line-height: 0.88;
+    }
+    .h-price sup {
+      font-family: var(--font-cond);
+      font-size: 46px;
+      vertical-align: top;
+      margin-top: 14px;
+      display: inline-block;
+      margin-right: 4px;
+    }
+    .h-world-num {
+      margin-top: 12px;
+      font-family: var(--font-mono);
+      font-size: 16px;
+      letter-spacing: 0.2em;
+      opacity: 0.85;
+    }
+
+    .h-tabs-bar {
+      position: absolute;
+      left: 50%;
+      bottom: 36px;
+      transform: translateX(-50%);
+      z-index: 24;
+      display: flex;
+      gap: 16px;
+      padding: 12px 26px;
+      border-radius: 9999px;
+      background: rgba(14, 10, 6, 0.46);
+      border: 1px solid rgba(255,255,255,0.18);
+      backdrop-filter: blur(14px);
+    }
+    .h-tabs-bar.is-light {
+      background: rgba(255, 252, 240, 0.76);
+      border-color: rgba(26, 21, 14, 0.18);
+    }
+    .h-tab {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      opacity: 0.56;
+      padding-top: 6px;
+      border-top: 2px solid transparent;
+      white-space: nowrap;
+    }
+    .h-tab.is-active {
+      opacity: 1;
+      font-weight: 700;
+      border-top-color: currentColor;
+    }
+
+    /* ---------------- SCENE 3: 4 NEW HOUSE CREATIONS ---------------- */
+    #scene-new {
+      background: #FCFBE9;
+      color: #1A140E;
+      padding: 72px 84px 64px;
+    }
+    .new-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 52px;
+    }
+    .new-title {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-size: 92px;
+      line-height: 1.02;
+      text-transform: uppercase;
+    }
+    .ext-cobalt {
+      color: #0C38B2;
+      text-shadow: 0 2px 0 #072270, 0 4px 0 #072270, 0 6px 0 #072270, 0 8px 0 #072270, 0 18px 34px rgba(12,56,178,0.22);
+    }
+    .ext-cream {
+      color: #FFFDF2;
+      -webkit-text-stroke: 2px #C8A97C;
+      text-shadow: 0 2px 0 #E0CFAF, 0 4px 0 #D5BF9B, 0 6px 0 #CAB087, 0 16px 28px rgba(120,82,40,0.16);
+    }
+    .new-sub {
+      max-width: 440px;
+      font-family: var(--font-serif);
+      font-size: 24px;
+      line-height: 1.5;
+      color: #4A392B;
+      text-align: right;
+    }
+    .new-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+    }
+    .new-card {
+      position: relative;
+      border-radius: 28px;
+      padding: 28px 26px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      box-shadow: 0 26px 60px rgba(26, 20, 14, 0.16);
+      overflow: hidden;
+      will-change: transform, opacity;
+    }
+    .new-badge {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+    }
+    .new-plate {
+      width: 280px;
+      height: 280px;
+      object-fit: contain;
+      filter: drop-shadow(0 24px 30px rgba(0,0,0,0.38));
+      margin: 18px 0 20px;
+    }
+    .new-num {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      letter-spacing: 0.18em;
+      opacity: 0.78;
+    }
+    .new-word {
+      font-family: var(--font-display);
+      font-size: 56px;
+      line-height: 0.94;
+      margin: 6px 0 6px;
+    }
+    .new-dish {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 19px;
+      opacity: 0.92;
+      min-height: 48px;
+    }
+    .new-price {
+      margin-top: 14px;
+      font-family: var(--font-display);
+      font-size: 46px;
+      line-height: 1;
+    }
+    .new-add-pill {
+      margin-top: 16px;
+      padding: 10px 20px;
+      border-radius: 9999px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+    }
+
+    /* ---------------- SCENE 4A: LA SALA ---------------- */
+    #scene-sala {
+      background: #140D08;
+      color: #FCFBE9;
+    }
+    .sala-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.84) saturate(1.06);
+      transform-origin: center;
+    }
+    .sala-vig {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(16,10,6,0.90) 0%, rgba(16,10,6,0.58) 46%, rgba(16,10,6,0.20) 100%),
+                  linear-gradient(180deg, rgba(16,10,6,0.45) 0%, rgba(16,10,6,0.16) 40%, rgba(16,10,6,0.85) 100%);
+    }
+    .sala-copy-box {
+      position: relative;
+      z-index: 5;
+      padding: 128px 92px 0;
+    }
+    .sala-cond {
+      display: block;
+      margin-top: 22px;
+      font-family: var(--font-display);
+      font-size: 138px;
+      line-height: 0.88;
+      text-transform: uppercase;
+    }
+    .sala-serif {
+      display: block;
+      margin-top: 10px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 98px;
+      line-height: 1.02;
+      color: #F5C97B;
+    }
+    .sala-sub {
+      margin-top: 24px;
+      max-width: 680px;
+      font-family: var(--font-serif);
+      font-size: 27px;
+      line-height: 1.5;
+      color: rgba(249,244,232,0.88);
+    }
+    .passe-wrap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 42px;
+      z-index: 6;
+    }
+    .passe-meta {
+      padding: 0 92px 14px;
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      letter-spacing: 0.22em;
+      color: rgba(249,244,232,0.82);
+    }
+    .passe-band {
+      position: relative;
+      height: 210px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .passe-ribbon {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 68px;
+      transform: translateY(-50%);
+      background: #FCFBE9;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.4);
+    }
+    .passe-row {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 72px;
+      padding-left: 40px;
+      will-change: transform;
+    }
+    .passe-row img {
+      width: 196px;
+      height: 196px;
+      object-fit: contain;
+      flex-shrink: 0;
+      filter: drop-shadow(0 20px 28px rgba(0,0,0,0.46));
+    }
+
+    /* ---------------- SCENE 4B: LA TAVOLA ---------------- */
+    #scene-tavola {
+      background: #0C0704;
+      color: #FCFBE9;
+    }
+    .tav-sunburst {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 1460px;
+      height: 1460px;
+      border-radius: 50%;
+      background: repeating-conic-gradient(from 0deg, #0C38B2 0deg 8deg, #082373 8deg 16deg);
+      transform: translate(-50%, -50%);
+      opacity: 0.92;
+      filter: drop-shadow(0 0 90px rgba(12,56,178,0.38));
+    }
+    .tav-grid {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      height: 100%;
+      padding: 0 88px;
+      display: grid;
+      grid-template-columns: 0.92fr 1.25fr 0.72fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .tav-cond {
+      margin-top: 20px;
+      font-family: var(--font-display);
+      font-size: 96px;
+      line-height: 0.9;
+      text-transform: uppercase;
+    }
+    .tav-serif {
+      margin-top: 10px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 48px;
+      color: #F5C97B;
+    }
+    .tav-desc {
+      margin-top: 22px;
+      font-family: var(--font-serif);
+      font-size: 24px;
+      line-height: 1.5;
+      color: rgba(249,244,232,0.85);
+      max-width: 400px;
+    }
+    .tav-table-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .tav-table {
+      position: relative;
+      width: 680px;
+      height: 680px;
+      transform: perspective(1200px) rotateX(26deg);
+    }
+    .tav-wood {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 46px 96px rgba(0,0,0,0.72), inset 0 0 0 10px rgba(48,22,6,0.58);
+    }
+    .tav-orbit {
+      position: absolute;
+      inset: 0;
+    }
+    .tav-plate {
+      position: absolute;
+      width: 146px;
+      height: 146px;
+      transform: translate(-50%, -50%);
+      filter: drop-shadow(0 14px 20px rgba(0,0,0,0.52));
+    }
+    .tav-plate img { width: 100%; height: 100%; object-fit: contain; }
+    .tav-stats {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      text-align: right;
+      gap: 34px;
+    }
+    .t-stat-num {
+      font-family: var(--font-display);
+      font-size: 86px;
+      line-height: 0.9;
+      color: #F5C97B;
+    }
+    .t-stat-lbl {
+      margin-top: 6px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      letter-spacing: 0.16em;
+      color: rgba(249,244,232,0.76);
+      max-width: 260px;
+    }
+
+    /* ---------------- SCENE 5A: RESERVE & ATTACH BOARD ---------------- */
+    #scene-reserve {
+      background: #FCFBE9;
+      color: #1A140E;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    #scene-reserve.is-active {
+      display: flex;
+    }
+    .res-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 88px;
+      align-items: center;
+      width: 1580px;
+    }
+    .res-card {
+      position: relative;
+      background: #FFFFFF;
+      border-radius: 36px;
+      padding: 58px 64px;
+      box-shadow: 0 40px 96px rgba(168,112,62,0.16);
+      overflow: hidden;
+    }
+    .res-motif {
+      position: absolute;
+      top: -90px;
+      right: -90px;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      border: 30px solid rgba(12,56,178,0.05);
+    }
+    .res-title {
+      margin-top: 14px;
+      font-family: var(--font-display);
+      font-size: 76px;
+      line-height: 0.94;
+      margin-bottom: 34px;
+    }
+    .res-board-box {
+      padding: 22px 26px;
+      border-radius: 20px;
+      background: #F9F4E8;
+      border: 2px dashed rgba(12,56,178,0.34);
+      margin-bottom: 32px;
+    }
+    .res-board-top {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: #0C38B2;
+      margin-bottom: 10px;
+    }
+    .res-board-list {
+      font-family: var(--font-serif);
+      font-size: 23px;
+      color: #3E3024;
+      line-height: 1.45;
+    }
+    .res-btn {
+      position: relative;
+      width: 100%;
+      padding: 22px 32px;
+      border-radius: 9999px;
+      background: #1A140E;
+      color: #FCFBE9;
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-align: center;
+      transform-origin: center;
+    }
+    .res-status {
+      margin-top: 20px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 22px;
+      color: #0C38B2;
+      min-height: 30px;
+    }
+    .res-mini-plates {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+    .res-mini-tile {
+      border-radius: 26px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 22px 48px rgba(26,20,14,0.12);
+    }
+    .res-mini-tile img {
+      width: 185px;
+      height: 185px;
+      object-fit: contain;
+      filter: drop-shadow(0 16px 24px rgba(0,0,0,0.34));
+    }
+    .res-mini-tile span {
+      margin-top: 12px;
+      font-family: var(--font-display);
+      font-size: 32px;
+      letter-spacing: 0.02em;
+    }
+    #simCursor {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      z-index: 60;
+      pointer-events: none;
+      filter: drop-shadow(0 8px 14px rgba(0,0,0,0.28));
+    }
+
+    /* ---------------- SCENE 5B: COBALT SOWROV FINALE ---------------- */
+    #scene-outro {
+      background: #0C38B2;
+      color: #FCFBE9;
+      padding: 96px 96px 56px;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    #scene-outro.is-active {
+      display: flex;
+    }
+    .out-tagline {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.02;
+    }
+    .out-good {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 86px;
+      color: #FCFBE9;
+    }
+    .out-long {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 500;
+      font-size: 86px;
+      color: #F5C97B;
+    }
+    .out-word-stage {
+      position: relative;
+      text-align: center;
+      margin-top: 20px;
+    }
+    .out-word {
+      position: relative;
+      z-index: 2;
+      font-family: var(--font-display);
+      font-size: 405px;
+      line-height: 0.84;
+      color: #FFFDF0;
+      text-shadow:
+        0 3px 0 #E0D2B8, 0 6px 0 #D8C8AA, 0 9px 0 #D0BE9C, 0 12px 0 #C8B48F,
+        0 15px 0 #C0AA81, 0 18px 0 #B7A074, 0 21px 0 #AE9668,
+        0 40px 80px rgba(3,14,52,0.52);
+    }
+    .out-float {
+      position: absolute;
+      z-index: 3;
+      filter: drop-shadow(0 24px 36px rgba(3,14,52,0.45));
+    }
+    .of-tomato { left: 2%; top: -8%; width: 170px; transform: rotate(-18deg); }
+    .of-chilli { left: 48%; top: -18%; width: 145px; transform: translateX(-50%) rotate(20deg); }
+    .of-basil  { right: 3%; top: -16%; width: 172px; transform: rotate(16deg); }
+    .of-parm   { left: 0%; bottom: 2%; width: 155px; transform: rotate(-12deg); }
+    .of-lemon  { right: 1%; bottom: 4%; width: 152px; transform: rotate(28deg); z-index: 1; }
+    .out-meta {
+      padding-top: 26px;
+      border-top: 1px solid rgba(252,251,233,0.26);
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 16px;
+      letter-spacing: 0.2em;
+      color: rgba(252,251,233,0.88);
+    }
+  </style>
+</head>
+<body>
+  <div id="stage" data-composition-id="sowrov-brag" data-width="1920" data-height="1080" data-fps="30" data-duration="22">
+
+    <!-- Audio Layer (bundled CC BY 4.0 music + CC0 Kenney SFX) -->
+    <audio id="bg-music" data-start="0" data-duration="22" data-track-index="10" data-volume="0.34" src="assets/music/happy-beats-business-moves-vol-12-by-ende-dot-app.mp3"></audio>
+    <audio id="sfx-open" data-start="0.08" data-duration="0.3" data-track-index="11" data-volume="0.68" src="assets/sfx/impact/impactSoft_medium_001.ogg"></audio>
+    <audio id="sfx-wipe-1" data-start="2.70" data-duration="0.4" data-track-index="12" data-volume="0.58" src="assets/sfx/impact/impactWood_medium_001.ogg"></audio>
+    <audio id="sfx-limone" data-start="3.82" data-duration="0.3" data-track-index="13" data-volume="0.55" src="assets/sfx/interface/switch_007.ogg"></audio>
+    <audio id="sfx-nero" data-start="6.00" data-duration="0.4" data-track-index="14" data-volume="0.58" src="assets/sfx/casino/card-slide-1.ogg"></audio>
+    <audio id="sfx-new-reveal" data-start="8.72" data-duration="0.3" data-track-index="15" data-volume="0.68" src="assets/sfx/impact/impactSoft_medium_004.ogg"></audio>
+    <audio id="sfx-card-1" data-start="9.29" data-duration="0.1" data-track-index="16" data-volume="0.50" src="assets/sfx/interface/click_003.ogg"></audio>
+    <audio id="sfx-card-2" data-start="10.37" data-duration="0.1" data-track-index="17" data-volume="0.50" src="assets/sfx/interface/click_003.ogg"></audio>
+    <audio id="sfx-card-3" data-start="11.46" data-duration="0.1" data-track-index="18" data-volume="0.50" src="assets/sfx/interface/click_003.ogg"></audio>
+    <audio id="sfx-table" data-start="15.27" data-duration="0.4" data-track-index="19" data-volume="0.64" src="assets/sfx/impact/impactWood_medium_000.ogg"></audio>
+    <audio id="sfx-hold" data-start="18.56" data-duration="0.1" data-track-index="20" data-volume="0.68" src="assets/sfx/interface/click_002.ogg"></audio>
+    <audio id="sfx-bell" data-start="19.64" data-duration="2.2" data-track-index="21" data-volume="0.76" src="assets/sfx/impact/impactBell_heavy_000.ogg"></audio>
+
+    <!-- ============ SCENE 1 & 2: HERO & TURNING BOARD ============ -->
+    <section class="scene is-active" id="scene-hero">
+      <div class="hero-vignette"></div>
+
+      <div class="v-brand" id="hBrand">
+        <svg viewBox="0 0 48 48" width="52" height="52">
+          <circle cx="24" cy="24" r="22" fill="#FFFFFF"/>
+          <circle cx="24" cy="24" r="18.2" fill="none" stroke="#0C38B2" stroke-width="1.4" stroke-dasharray="1.8 2.8"/>
+          <text x="24" y="30.5" text-anchor="middle" fill="#0C38B2" font-family="Fraunces, Georgia, serif" font-weight="800" font-style="italic" font-size="21">S</text>
+        </svg>
+        <span class="v-brand-word">SOWROV</span>
+      </div>
+
+      <div class="h-word-wrap"><div class="h-word" id="hWord"></div></div>
+      <div class="h-medallion" id="hMedallion"></div>
+      <img src="assets/img/silver-fork.png" alt="" class="h-fork" id="hFork" />
+
+      <div class="h-board-stage">
+        <div class="h-board-rim"></div>
+        <div class="h-board-disc"><img src="assets/img/olive-board.png" alt="" id="hBoardWood" /></div>
+        <div class="h-dip h-dip-1"><span></span></div>
+        <div class="h-dip h-dip-2"><span></span></div>
+        <div class="h-dip h-dip-3"><span></span></div>
+        <div class="h-plate" id="hPlatePrev"><img alt="" id="hPlatePrevImg" /></div>
+        <div class="h-plate" id="hPlateMain"><img alt="" id="hPlateMainImg" /></div>
+        <div class="h-plate" id="hPlateNext"><img alt="" id="hPlateNextImg" /></div>
+      </div>
+
+      <div class="h-float" id="hf0" style="left:110px; top:200px; width:165px;"><img alt="" /></div>
+      <div class="h-float" id="hf1" style="left:1620px; top:180px; width:160px;"><img alt="" /></div>
+      <div class="h-float" id="hf2" style="left:500px; top:790px; width:130px; filter:blur(2px) drop-shadow(0 20px 26px rgba(0,0,0,0.3));"><img alt="" /></div>
+      <div class="h-float" id="hf3" style="left:1340px; top:770px; width:130px;"><img alt="" /></div>
+
+      <div class="h-left">
+        <div class="v-eyebrow" id="hEyebrow"><span class="v-dash"></span><span>01 · SOWROV CLASSIC · HOUSE FAVORITE</span></div>
+        <div class="h-headline" id="hHeadline">Slow tomato warmth,<br>all week long.</div>
+        <div class="h-subname" id="hSubname">Spaghetti al Pomodoro</div>
+        <div class="h-tags" id="hTags">STONE-MILLED · SLOW SIMMER · VEGETARIAN</div>
+      </div>
+
+      <div class="h-right">
+        <div class="h-price" id="hPrice"><sup>€</sup>16</div>
+        <div class="h-world-num" id="hWorldNum">01 / 10 WORLDS</div>
+      </div>
+
+      <div class="h-tabs-bar" id="hTabsBar"></div>
+      <canvas id="oilWipeCanvas" width="1920" height="1080"></canvas>
+    </section>
+
+    <!-- ============ SCENE 3: 4 NEW HOUSE CREATIONS ============ -->
+    <section class="scene" id="scene-new">
+      <div class="new-head">
+        <div>
+          <div class="v-eyebrow" style="color:#6E5842;"><span class="v-dash"></span><span>SOWROV KITCHEN · EXPANDED MENU</span></div>
+          <h2 class="new-title">
+            <span class="ext-cobalt">TEN PLATES.</span>
+            <span class="ext-cream">FOUR NEW DROPS.</span>
+          </h2>
+        </div>
+        <p class="new-sub">Six classic bowls joined by four bold recipes dreamed up in our own kitchen.</p>
+      </div>
+      <div class="new-grid" id="newGrid"></div>
+    </section>
+
+    <!-- ============ SCENE 4A: LA SALA ============ -->
+    <section class="scene" id="scene-sala">
+      <img src="assets/img/dining-room.png" alt="" class="sala-bg-img" id="salaBgImg" />
+      <div class="sala-vig"></div>
+      <div class="sala-copy-box">
+        <div class="v-eyebrow" style="color:rgba(249,244,232,0.82);"><span class="v-dash"></span><span>OUR KITCHEN · DINING HALL</span></div>
+        <span class="sala-cond" id="salaCond"></span>
+        <span class="sala-serif" id="salaSerif"></span>
+        <p class="sala-sub">Gather close along our timber table while steam rises straight from the stove.</p>
+      </div>
+      <div class="passe-wrap">
+        <div class="passe-meta"><span>HOT PASS</span><span>STRAIGHT FROM THE PAN</span></div>
+        <div class="passe-band">
+          <div class="passe-ribbon"></div>
+          <div class="passe-row" id="passeRow"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SCENE 4B: LA TAVOLA ============ -->
+    <section class="scene" id="scene-tavola">
+      <div class="tav-sunburst" id="tavSunburst"></div>
+      <div class="tav-grid">
+        <div>
+          <div class="v-eyebrow" style="color:rgba(249,244,232,0.82);"><span class="v-dash"></span><span>SOWROV SHARING · FAMILY STYLE</span></div>
+          <div class="tav-cond">SHARE THE<br>WHOLE BOARD.</div>
+          <div class="tav-serif">Pass it round.</div>
+          <p class="tav-desc">Pick four house drops, six classics, or spin all ten together in the middle of the table.</p>
+        </div>
+        <div class="tav-table-wrap">
+          <div class="tav-table">
+            <img src="assets/img/olive-board.png" alt="" class="tav-wood" />
+            <div class="tav-orbit" id="tavOrbit"></div>
+          </div>
+        </div>
+        <div class="tav-stats">
+          <div><div class="t-stat-num" id="st0">6am</div><div class="t-stat-lbl">FRESH DOUGH MIXED EVERY MORNING</div></div>
+          <div><div class="t-stat-num" id="st1">55kg</div><div class="t-stat-lbl">HAND-CUT PASTA SHAPED DAILY</div></div>
+          <div><div class="t-stat-num" id="st2">10</div><div class="t-stat-lbl">SIGNATURE BOWLS ON ONE BOARD</div></div>
+          <div><div class="t-stat-num" id="st3">100%</div><div class="t-stat-lbl">COOKED FRESH TO ORDER</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SCENE 5A: RESERVE & ATTACH BOARD ============ -->
+    <section class="scene" id="scene-reserve">
+      <div class="res-layout">
+        <div class="res-card">
+          <div class="res-motif"></div>
+          <div class="v-eyebrow" style="color:#6E5842;"><span class="v-dash"></span><span>BOOKING · TABLES</span></div>
+          <div class="res-title">SAVE YOUR SEAT.</div>
+          <div class="res-board-box">
+            <div class="res-board-top"><span>TABLE BOARD ATTACHED</span><span>€92</span></div>
+            <div class="res-board-list">1× BURRATA, 1× ZAFFERANO, 1× NORMA, 1× PISTACCHIO</div>
+          </div>
+          <div class="res-btn" id="resBtn">BOOK MY TABLE</div>
+          <div class="res-status" id="resStatus"></div>
+        </div>
+        <div class="res-mini-plates" id="resMiniPlates"></div>
+      </div>
+      <svg id="simCursor" viewBox="0 0 36 36">
+        <path d="M6 3 L6 28 L13 22 L19 32 L24 29 L18 19 L27 19 Z" fill="#FFFFFF" stroke="#1A140E" stroke-width="2.2" stroke-linejoin="round"/>
+      </svg>
+    </section>
+
+    <!-- ============ SCENE 5B: COBALT SOWROV FINALE ============ -->
+    <section class="scene" id="scene-outro">
+      <div class="out-tagline">
+        <span class="out-good">Fresh pasta,</span>
+        <span class="out-long">shared loud.</span>
+      </div>
+      <div class="out-word-stage" id="outWordStage">
+        <img src="assets/img/ing-tomato-vine.png" alt="" class="out-float of-tomato" id="ofTomato" />
+        <img src="assets/img/ing-chilli.png" alt="" class="out-float of-chilli" id="ofChilli" />
+        <img src="assets/img/ing-basil.png" alt="" class="out-float of-basil" id="ofBasil" />
+        <img src="assets/img/ing-parmigiano.png" alt="" class="out-float of-parm" id="ofParm" />
+        <img src="assets/img/ing-lemon-slice.png" alt="" class="out-float of-lemon" id="ofLemon" />
+        <div class="out-word" id="outWord">SOWROV</div>
+      </div>
+      <div class="out-meta">
+        <span>© 2026 SOWROV PASTA HOUSE</span>
+        <span>FRESH DOUGH · SERVED HOT</span>
+        <span>TEN PLATES · BOLD FLAVORS</span>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    (function () {
+      const WORLDS = [
+        { num:'01', word:'POMODORO',  bg:'#B83412', wordCol:'#F9F4E8', ink:'#F9F4E8', light:false, med:'cobalt',     headline:'Slow tomato warmth,\nall week long.',    sub:'Spaghetti al Pomodoro',                 tags:'STONE-MILLED · SLOW SIMMER · VEG',        price:16, plate:'assets/img/pasta-pomodoro.png',  floats:['assets/img/ing-tomato-vine.png','assets/img/ing-basil.png','assets/img/ing-parmigiano.png','assets/img/ing-tomato-half.png'] },
+        { num:'02', word:'BASILICO',  bg:'#355317', wordCol:'#F9F4E8', ink:'#F9F4E8', light:false, med:'cobalt',     headline:'Fresh crushed basil,\nstraight to the bowl.',sub:'Farfalle al Pesto',                  tags:'MORTAR PESTO · TOASTED NUTS · VEG',       price:17, plate:'assets/img/pasta-basilico.png',  floats:['assets/img/ing-basil.png','assets/img/ing-pine-nuts.png','assets/img/ing-garlic.png','assets/img/ing-parmigiano.png'] },
+        { num:'03', word:'LIMONE',    bg:'#F7CD28', wordCol:'#0C3CB8', ink:'#1A150E', light:true,  med:'cobalt',     headline:'Sun-warmed citrus\nin every twirl.',        sub:'Tagliolini al Limone',                  tags:'FRESH EGG DOUGH · AMALFI CITRUS · VEG',   price:18, plate:'assets/img/pasta-limone.png',    floats:['assets/img/ing-lemon-half.png','assets/img/ing-lemon-slice.png','assets/img/ing-parmigiano.png','assets/img/ing-pepper.png'] },
+        { num:'04', word:'TARTUFO',   bg:'#4B2A14', wordCol:'#F9F4E8', ink:'#F9F4E8', light:false, med:'cobalt',     headline:'Deep forest aroma,\nvelvet finish.',         sub:'Tagliatelle al Tartufo',                tags:'WOODLAND PORCINI · SHAVED TRUFFLE',       price:29, plate:'assets/img/pasta-tartufo.png',   floats:['assets/img/ing-truffle.png','assets/img/ing-porcini.png','assets/img/ing-parmigiano.png','assets/img/ing-egg-yolk.png'] },
+        { num:'05', word:'NERO',      bg:'#07142C', wordCol:'#F8F6EE', ink:'#F9F4E8', light:false, med:'terracotta', headline:'Inky coastal heat,\nfinished crisp.',        sub:'Linguine al Nero',                      tags:'SQUID-INK DOUGH · SEARED PRAWNS · SPICY', price:26, plate:'assets/img/pasta-nero.png',      floats:['assets/img/ing-prawn.png','assets/img/ing-chilli.png','assets/img/ing-garlic.png','assets/img/ing-lemon-half.png'] },
+        { num:'06', word:'CARBONARA', bg:'#C67205', wordCol:'#F9F4E8', ink:'#F9F4E8', light:false, med:'cobalt',     headline:'Golden crunch,\nRoman precision.',           sub:'Spaghetti alla Carbonara',              tags:'PURE YOLK SAUCE · GUANCIALE · NO CREAM',  price:19, plate:'assets/img/pasta-carbonara.png', floats:['assets/img/ing-egg-yolk.png','assets/img/ing-guanciale.png','assets/img/ing-parmigiano.png','assets/img/ing-pepper.png'] },
+        { num:'07', word:'BURRATA',   bg:'#8E1B3A', wordCol:'#FCF4EC', ink:'#FCF4EC', light:false, med:'cobalt',     headline:'Soft cream meets\nCalabrian fire.',         sub:"Paccheri alla Burrata e 'Nduja",        tags:"NEW · SPICY 'NDUJA · BURRATA",            price:22, plate:'assets/img/pasta-burrata.png',   isNew:true },
+        { num:'08', word:'ZAFFERANO', bg:'#0D5B62', wordCol:'#FFF4D6', ink:'#FFF4D6', light:false, med:'terracotta', headline:'Gold threads from\na coastal dawn.',        sub:'Tagliolini allo Zafferano',             tags:'NEW · SAFFRON · SWEET CRAB',              price:27, plate:'assets/img/pasta-zafferano.png', isNew:true },
+        { num:'09', word:'NORMA',     bg:'#3C1B4E', wordCol:'#F9F3E7', ink:'#F9F3E7', light:false, med:'terracotta', headline:'Sicily at dusk,\nstill humming.',           sub:'Casarecce alla Norma',                  tags:'NEW · RICOTTA SALATA · VEG',              price:19, plate:'assets/img/pasta-norma.png',     isNew:true },
+        { num:'10', word:'PISTACCHIO',bg:'#DDE7BA', wordCol:'#163B27', ink:'#182414', light:true,  med:'cobalt',     headline:'Velvet pistachio,\nsilky mortadella.',      sub:'Pappardelle al Pistacchio e Mortadella',tags:'NEW · BRONTE PISTACHIO',                  price:24, plate:'assets/img/pasta-pistacchio.png',isNew:true }
+      ];
+
+      // Cut schedule synced to happy-beats-business-moves-vol-12 (109.96 BPM)
+      // Strong cues: 8.74s, 13.11s, 17.47s, 19.66s
+      const HERO_CUTS = [
+        { t: 0.00, idx: 0 }, // POMODORO
+        { t: 2.75, idx: 1 }, // BASILICO (beat 2.73s)
+        { t: 3.82, idx: 2 }, // LIMONE   (beat 3.82s)
+        { t: 4.91, idx: 3 }, // TARTUFO  (beat 4.91s)
+        { t: 6.00, idx: 4 }, // NERO     (beat 6.00s)
+        { t: 7.09, idx: 5 }  // CARBONARA(beat 7.09s)
+      ];
+
+      const easeOut = (x) => 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3);
+      const easeBack = (x) => {
+        x = Math.max(0, Math.min(1, x));
+        const c1 = 1.70158, c3 = c1 + 1;
+        return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+      };
+      const clamp01 = (x) => Math.max(0, Math.min(1, x));
+
+      function medSVG(motif) {
+        const p = motif === 'terracotta' ? '#B84422' : '#0C38B2';
+        const s = motif === 'terracotta' ? '#E88A5E' : '#3C6CE0';
+        const c = motif === 'terracotta' ? '#F5C97B' : '#072270';
+        let g = '';
+        for (let i = 0; i < 16; i++) {
+          g += `<g transform="rotate(${i * 22.5} 200 200)"><path d="M200 28 C216 62 214 98 200 124 C186 98 184 62 200 28Z" fill="${i % 2 === 0 ? p : s}" opacity="${i % 2 === 0 ? 0.94 : 0.72}"/><circle cx="200" cy="48" r="4.5" fill="#FAF6EC"/><path d="M200 132 L206 146 L200 158 L194 146Z" fill="${p}"/></g>`;
+        }
+        return `<svg viewBox="0 0 400 400"><circle cx="200" cy="200" r="196" fill="#FAF6EC" stroke="${p}" stroke-width="5"/><circle cx="200" cy="200" r="186" fill="none" stroke="${p}" stroke-width="1.5" stroke-dasharray="4 6"/>${g}<circle cx="200" cy="200" r="44" fill="#FAF6EC" stroke="${p}" stroke-width="4"/><circle cx="200" cy="200" r="32" fill="${p}"/><circle cx="200" cy="200" r="16" fill="${c}"/></svg>`;
+      }
+
+      // Build static DOM structures once
+      const hTabsBar = document.getElementById('hTabsBar');
+      hTabsBar.innerHTML = WORLDS.map((w) => `<span class="h-tab" data-num="${w.num}">${w.num} ${w.word}</span>`).join('');
+
+      const newGrid = document.getElementById('newGrid');
+      const NEW4 = WORLDS.slice(6);
+      newGrid.innerHTML = NEW4.map((w) => `
+        <div class="new-card" style="background:${w.bg}; color:${w.ink};">
+          <span class="new-badge" style="background:${w.light ? '#163B27' : '#F9F4E8'}; color:${w.light ? '#FCFBE9' : '#1A140E'};">NEW</span>
+          <span class="new-num">${w.num} / 10</span>
+          <img src="${w.plate}" alt="" class="new-plate" />
+          <div class="new-word" style="color:${w.wordCol};">${w.word}</div>
+          <div class="new-dish">${w.sub}</div>
+          <div class="new-price">€${w.price}</div>
+          <div class="new-add-pill" style="background:${w.light ? '#163B27' : 'rgba(255,255,255,0.16)'}; color:${w.light ? '#FCFBE9' : '#F9F4E8'};">+ ADD TO BOARD</div>
+        </div>`).join('');
+
+      document.getElementById('passeRow').innerHTML = [...WORLDS, ...WORLDS].map((w) => `<img src="${w.plate}" alt="" />`).join('');
+
+      const tavOrbit = document.getElementById('tavOrbit');
+      tavOrbit.innerHTML = WORLDS.map((w, i) => {
+        const th = (i / 10) * Math.PI * 2 - Math.PI / 2;
+        return `<div class="tav-plate" style="left:${50 + Math.cos(th) * 38}%; top:${50 + Math.sin(th) * 38}%;"><img src="${w.plate}" alt="" /></div>`;
+      }).join('');
+
+      document.getElementById('resMiniPlates').innerHTML = NEW4.map((w) => `
+        <div class="res-mini-tile" style="background:${w.bg}; color:${w.ink};">
+          <img src="${w.plate}" alt="" />
+          <span style="color:${w.wordCol};">${w.word}</span>
+        </div>`).join('');
+
+      document.getElementById('salaCond').innerHTML = 'LOUD TABLES.'.split(' ').map((w) => `<span class="sw">${w} </span>`).join('');
+      document.getElementById('salaSerif').innerHTML = 'Warm bowls'.split(' ').map((w) => `<span class="sw">${w} </span>`).join('');
+
+      // Pre-render hero helper state
+      let lastHeroIdx = -1;
+      let lastMed = '';
+      const oilCtx = document.getElementById('oilWipeCanvas').getContext('2d');
+
+      function drawOilWipe(p, color, hl) {
+        oilCtx.clearRect(0, 0, 1920, 1080);
+        if (p <= 0 || p >= 1) return;
+        const cols = 10;
+        const cw = 1920 / cols + 16;
+        const fade = p > 0.72 ? 1 - (p - 0.72) / 0.28 : 1;
+        oilCtx.globalAlpha = Math.max(0, fade);
+        for (let i = 0; i < cols; i++) {
+          const delay = Math.abs(i - 4.5) * 0.04;
+          const lp = clamp01((p - delay) / 0.62);
+          const h = easeOut(lp) * 1240;
+          if (h < 4) continue;
+          const x = i * (1920 / cols) - 8;
+          const r = Math.min(cw * 0.5, h * 0.5);
+          oilCtx.fillStyle = color;
+          oilCtx.beginPath();
+          oilCtx.moveTo(x, 0);
+          oilCtx.lineTo(x + cw, 0);
+          oilCtx.lineTo(x + cw, h - r);
+          oilCtx.quadraticCurveTo(x + cw, h, x + cw * 0.5, h);
+          oilCtx.quadraticCurveTo(x, h, x, h - r);
+          oilCtx.closePath();
+          oilCtx.fill();
+          oilCtx.fillStyle = hl;
+          oilCtx.globalAlpha = 0.22 * fade;
+          oilCtx.fillRect(x + cw * 0.24, 0, 26, Math.max(0, h - r));
+          oilCtx.globalAlpha = Math.max(0, fade);
+        }
+        oilCtx.globalAlpha = 1;
+      }
+
+      const hWord = document.getElementById('hWord');
+      const hMed = document.getElementById('hMedallion');
+      const hFork = document.getElementById('hFork');
+      const hBoardWood = document.getElementById('hBoardWood');
+      const hPlatePrev = document.getElementById('hPlatePrev');
+      const hPlateMain = document.getElementById('hPlateMain');
+      const hPlateNext = document.getElementById('hPlateNext');
+      const hPlatePrevImg = document.getElementById('hPlatePrevImg');
+      const hPlateMainImg = document.getElementById('hPlateMainImg');
+      const hPlateNextImg = document.getElementById('hPlateNextImg');
+      const hBrand = document.getElementById('hBrand');
+      const hEyebrow = document.getElementById('hEyebrow');
+      const hHeadline = document.getElementById('hHeadline');
+      const hSubname = document.getElementById('hSubname');
+      const hTags = document.getElementById('hTags');
+      const hPrice = document.getElementById('hPrice');
+      const hWorldNum = document.getElementById('hWorldNum');
+      const floats = [0,1,2,3].map((i) => document.getElementById(`hf${i}`));
+
+      function renderHero(t) {
+        let cut = HERO_CUTS[0];
+        for (const c of HERO_CUTS) if (t >= c.t) cut = c;
+        const idx = cut.idx;
+        const localT = t - cut.t;
+        const w = WORLDS[idx];
+        const prevW = WORLDS[(idx + 9) % 10];
+        const nextW = WORLDS[(idx + 1) % 10];
+
+        const heroEl = document.getElementById('scene-hero');
+        heroEl.style.background = w.bg;
+        heroEl.style.color = w.ink;
+        hBrand.style.color = w.ink;
+        hTabsBar.classList.toggle('is-light', w.light);
+
+        if (lastMed !== w.med) {
+          lastMed = w.med;
+          hMed.innerHTML = medSVG(w.med);
+        }
+
+        if (lastHeroIdx !== idx) {
+          lastHeroIdx = idx;
+          const sz = Math.min(276, Math.round(1660 / (w.word.length * 0.45)));
+          hWord.style.fontSize = `${sz}px`;
+          hWord.style.color = w.wordCol;
+          hWord.innerHTML = w.word.split('').map((ch) => `<span class="h-slot"><span class="h-char">${ch}</span></span>`).join('');
+          hPlatePrevImg.src = prevW.plate;
+          hPlateMainImg.src = w.plate;
+          hPlateNextImg.src = nextW.plate;
+          hEyebrow.innerHTML = `<span class="v-dash"></span><span>${w.num} · SOWROV CLASSIC · HOUSE FAVORITE</span>`;
+          hHeadline.innerHTML = w.headline.replace(/\n/g, '<br>');
+          hSubname.textContent = w.sub;
+          hTags.textContent = w.tags;
+          hPrice.innerHTML = `<sup>€</sup>${w.price}`;
+          hWorldNum.textContent = `${w.num} / 10 WORLDS`;
+          floats.forEach((f, i) => f.querySelector('img').src = w.floats[i]);
+          Array.from(hTabsBar.children).forEach((el, ti) => el.classList.toggle('is-active', ti === idx));
+        }
+
+        // Letter-by-letter vertical roll
+        Array.from(hWord.querySelectorAll('.h-char')).forEach((el, li) => {
+          const p = easeOut((localT - li * 0.024) / 0.36);
+          el.style.transform = `translateY(${((1 - p) * 105).toFixed(2)}%)`;
+          el.style.opacity = p.toFixed(3);
+        });
+
+        // Subtle continuous medallion spin + fork spring
+        hMed.style.transform = `translate(-50%, -44%) rotate(${(t * 14).toFixed(2)}deg)`;
+        const forkSwing = Math.sin(clamp01(localT / 0.45) * Math.PI) * 18;
+        hFork.style.transform = `translateX(${(250 + forkSwing * 2.2).toFixed(1)}px) rotate(${(18 + forkSwing).toFixed(1)}deg)`;
+
+        // Turning olive-wood board rotation & 3-plate arc
+        const boardDeg = -(t * 18);
+        hBoardWood.style.transform = `translate(-50%, -50%) rotate(${boardDeg.toFixed(2)}deg)`;
+        const pop = easeBack(localT / 0.42);
+        hPlateMain.style.transform = `translate(-50%, -46%) scale(${(0.84 + 0.24 * pop).toFixed(3)}) rotate(${((1 - easeOut(localT / 0.42)) * -10).toFixed(2)}deg)`;
+        hPlatePrev.style.transform = `translate(calc(-50% - 365px), -64%) scale(0.56) rotate(6deg)`;
+        hPlatePrev.style.opacity = '0.82';
+        hPlateNext.style.transform = `translate(calc(-50% + 365px), -64%) scale(0.56) rotate(-6deg)`;
+        hPlateNext.style.opacity = '0.82';
+
+        // Floating ingredient gentle parallax burst
+        const rots = [-14, 18, -10, 14];
+        floats.forEach((f, i) => {
+          const fp = easeBack((localT - i * 0.04) / 0.48);
+          const bob = Math.sin(t * 2.4 + i * 1.3) * 8;
+          f.style.transform = `translateY(${((1 - fp) * 44 + bob).toFixed(1)}px) scale(${(0.55 + 0.45 * fp).toFixed(3)}) rotate(${rots[i]}deg)`;
+          f.style.opacity = clamp01(fp).toFixed(3);
+        });
+
+        // Subtle text slide in
+        const tp = easeOut(localT / 0.34);
+        hHeadline.style.transform = `translateY(${((1 - tp) * 24).toFixed(1)}px)`;
+        hHeadline.style.opacity = tp.toFixed(3);
+
+        // Oil wipe transition just before cutting into Scene 2 (2.42 -> 2.75)
+        if (t >= 2.38 && t < 2.75) {
+          drawOilWipe((t - 2.38) / 0.37, '#355317', '#679134');
+        } else {
+          oilCtx.clearRect(0, 0, 1920, 1080);
+        }
+      }
+
+      const scenes = {
+        hero:    document.getElementById('scene-hero'),
+        new4:    document.getElementById('scene-new'),
+        sala:    document.getElementById('scene-sala'),
+        tavola:  document.getElementById('scene-tavola'),
+        reserve: document.getElementById('scene-reserve'),
+        outro:   document.getElementById('scene-outro')
+      };
+
+      function showOnly(key) {
+        Object.entries(scenes).forEach(([k, el]) => el.classList.toggle('is-active', k === key));
+      }
+
+      function renderAt(rawT) {
+        const t = Math.max(0, Math.min(22, rawT));
+
+        if (t < 8.74) {
+          showOnly('hero');
+          renderHero(t);
+        } else if (t < 13.11) {
+          // Scene 3: // beat-locked: 8.74s
+          showOnly('new4');
+          const lt = t - 8.74;
+          const cardTimes = [0.22, 0.55, 1.63, 2.72]; // beat-aligned arrivals!
+          Array.from(newGrid.children).forEach((card, i) => {
+            const cp = easeBack((lt - cardTimes[i]) / 0.44);
+            const activePulse = lt > cardTimes[i] + 0.5 ? 1 + 0.015 * Math.sin((t - i) * 5) : 1;
+            card.style.opacity = clamp01(cp * 1.4).toFixed(3);
+            card.style.transform = `translateY(${((1 - cp) * 68).toFixed(1)}px) scale(${(0.86 + 0.14 * cp * activePulse).toFixed(3)})`;
+          });
+        } else if (t < 15.29) {
+          // Scene 4A: // beat-locked: 13.11s — LA SALA
+          showOnly('sala');
+          const lt = t - 13.11;
+          document.getElementById('salaBgImg').style.transform = `scale(${(1.0 + lt * 0.032).toFixed(4)})`;
+          const words = document.querySelectorAll('#scene-sala .sw');
+          words.forEach((wEl, wi) => {
+            const wp = clamp01((lt - wi * 0.14) / 0.22);
+            wEl.style.opacity = (0.20 + 0.80 * wp).toFixed(3);
+          });
+          document.getElementById('passeRow').style.transform = `translateX(${(-lt * 220).toFixed(1)}px)`;
+        } else if (t < 17.47) {
+          // Scene 4B: LA TAVOLA Orbit + Live Stats
+          showOnly('tavola');
+          const lt = t - 15.29;
+          const prog = easeOut(lt / 1.45);
+          const orbitDeg = lt * 34 - 16;
+          document.getElementById('tavSunburst').style.transform = `translate(-50%, -50%) rotate(${(lt * 8).toFixed(2)}deg)`;
+          tavOrbit.style.transform = `rotate(${orbitDeg.toFixed(2)}deg)`;
+          tavOrbit.querySelectorAll('img').forEach((img) => img.style.transform = `rotate(${(-orbitDeg).toFixed(2)}deg)`);
+          document.getElementById('st0').textContent = `${Math.round(2 + prog * 4)}am`;
+          document.getElementById('st1').textContent = `${Math.round(15 + prog * 40)}kg`;
+          document.getElementById('st2').textContent = `${Math.round(3 + prog * 7)}`;
+          document.getElementById('st3').textContent = `${Math.round(40 + prog * 60)}%`;
+        } else if (t < 19.66) {
+          // Scene 5A: // beat-locked: 17.47s — Reserve & Click HOLD MY TABLE at 18.56s
+          showOnly('reserve');
+          const lt = t - 17.47;
+          const cur = document.getElementById('simCursor');
+          const moveP = easeOut(lt / 0.95);
+          cur.style.left = `${(980 - moveP * 400).toFixed(1)}px`;
+          cur.style.top = `${(760 - moveP * 112).toFixed(1)}px`;
+          const clicked = t >= 18.56;
+          const btn = document.getElementById('resBtn');
+          btn.style.transform = clicked && t < 18.74 ? 'scale(0.95)' : 'scale(1)';
+          btn.style.background = clicked ? '#0C38B2' : '#1A140E';
+          document.getElementById('resStatus').textContent = clicked
+            ? 'Grazie — table held, €92 board attached.'
+            : '';
+          Array.from(document.getElementById('resMiniPlates').children).forEach((tile, i) => {
+            const tp = easeBack((lt - i * 0.08) / 0.42);
+            tile.style.transform = `translateY(${((1 - tp) * 40).toFixed(1)}px) scale(${(0.88 + 0.12 * tp).toFixed(3)})`;
+            tile.style.opacity = clamp01(tp * 1.4).toFixed(3);
+          });
+        } else {
+          // Scene 5B: // beat-locked: 19.66s — Cobalt SOWROV Finale
+          showOnly('outro');
+          const lt = t - 19.66;
+          const wp = easeBack(lt / 0.56);
+          const outWord = document.getElementById('outWord');
+          outWord.style.transform = `translateY(${((1 - wp) * 56).toFixed(1)}px) scale(${(0.90 + 0.10 * wp).toFixed(3)})`;
+          outWord.style.opacity = clamp01(wp * 1.5).toFixed(3);
+          const fIds = [['ofTomato', -18], ['ofChilli', 20], ['ofBasil', 16], ['ofParm', -12], ['ofLemon', 28]];
+          fIds.forEach(([id, rot], i) => {
+            const fp = easeBack((lt - 0.12 - i * 0.06) / 0.50);
+            const bob = Math.sin(lt * 2.5 + i) * 7;
+            const el = document.getElementById(id);
+            el.style.transform = `${id === 'ofChilli' ? 'translateX(-50%) ' : ''}translateY(${((1 - fp) * 32 + bob).toFixed(1)}px) scale(${(0.5 + 0.5 * fp).toFixed(3)}) rotate(${rot}deg)`;
+            el.style.opacity = clamp01(fp).toFixed(3);
+          });
+        }
+      }
+
+      // Expose deterministic frame setter for renderer capture!
+      window.__setTime = renderAt;
+      window.__duration = 22.0;
+      renderAt(0);
+
+      // Interactive browser preview autoplay when opened directly (not driven by capture script)
+      if (!new URLSearchParams(window.location.search).has('capture')) {
+        const start = performance.now();
+        function loop(now) {
+          const t = ((now - start) / 1000) % 22.0;
+          renderAt(t);
+          requestAnimationFrame(loop);
+        }
+        requestAnimationFrame(loop);
+      }
+    })();
+  </script>
+</body>
+</html>

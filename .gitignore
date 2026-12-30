@@ -1,0 +1,12 @@
+# Local agent skills (keep out of repo)
+.agents/
+
+# Temporary / duplicate build assets
+assets/raw/
+brag-output/composition/assets/
+node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
